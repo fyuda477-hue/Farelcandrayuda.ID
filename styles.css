@@ -1,0 +1,178 @@
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Font yang lebih menyenangkan */
+    text-align: center;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ffecd2); /* Gradien warna pastel */
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite; /* Animasi gradien bergerak */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9); /* Semi-transparan */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+    color: #ff6b6b; /* Merah muda cerah */
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+input {
+    padding: 15px;
+    margin: 15px;
+    width: 80%;
+    border: 2px solid #ffeaa7; /* Kuning muda */
+    border-radius: 10px;
+    font-size: 1.2em;
+    background: #fff;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #fd79a8; /* Pink */
+    outline: none;
+}
+
+.btn {
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #fd79a8, #fdcb6e); /* Gradien pink ke kuning */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#birthdayPage {
+    display: none;
+}
+
+.cake {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: wiggle 2s infinite;
+}
+
+@keyframes wiggle {
+    0%, 7% { transform: rotateZ(0); }
+    15% { transform: rotateZ(-15deg); }
+    20% { transform: rotateZ(10deg); }
+    25% { transform: rotateZ(-10deg); }
+    30% { transform: rotateZ(6deg); }
+    35% { transform: rotateZ(-4deg); }
+    40%, 100% { transform: rotateZ(0); }
+}
+
+/* Confetti sederhana */
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff6b6b;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Styling untuk bunga matahari berjalan di background */
+#sunflowers {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Agar tidak mengganggu klik di konten utama */
+    z-index: -1; /* Di belakang konten utama */
+    overflow: hidden;
+}
+
+.sunflower {
+    position: absolute;
+    font-size: 24px; /* Ukuran bunga matahari kecil */
+    opacity: 0.7; /* Sedikit transparan agar tidak terlalu mencolok */
+    animation: float 10s linear infinite; /* Animasi melayang selama 10 detik, ulang terus */
+}
+
+/* Animasi melayang dari bawah ke atas dengan gerakan horizontal acak */
+@keyframes float {
+    0% {
+        transform: translateY(100vh) translateX(0px); /* Mulai dari bawah layar */
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(50px); /* Naik ke atas dengan sedikit geser kanan */
+        opacity: 0;
+    }
+}
+
+/* Variasi animasi untuk setiap bunga matahari agar tidak seragam */
+.sunflower:nth-child(1) { animation-delay: 0s; left: 10%; }
+.sunflower:nth-child(2) { animation-delay: 1s; left: 20%; }
+.sunflower:nth-child(3) { animation-delay: 2s; left: 30%; }
+.sunflower:nth-child(4) { animation-delay: 3s; left: 40%; }
+.sunflower:nth-child(5) { animation-delay: 4s; left: 50%; }
+.sunflower:nth-child(6) { animation-delay: 5s; left: 60%; }
+.sunflower:nth-child(7) { animation-delay: 6s; left: 70%; }
+.sunflower:nth-child(8) { animation-delay: 7s; left: 80%; }
+
+/* Pastikan container utama tetap di depan */
+.container {
+    position: relative;
+    z-index: 1;
+}
